@@ -26,7 +26,10 @@ class Settings(BaseSettings):
     )
     execution_mode: Literal["local", "docker"] = Field(
         default="docker",
-        description="Execution backend for running task tests. Defaults to Docker for sandboxed isolation of untrusted code.",
+        description=(
+            "Execution backend for running task tests. Defaults to Docker "
+            "for sandboxed isolation of untrusted code."
+        ),
     )
     docker_image: str = Field(
         default="tasksentinel-runner:latest",
