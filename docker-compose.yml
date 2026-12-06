@@ -1,0 +1,31 @@
+services:
+  tasksentinel:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: tasksentinel-runner:latest
+    environment:
+      TASKSENTINEL_DATABASE_URL: ${TASKSENTINEL_DATABASE_URL:-sqlite:////data/tasksentinel.db}
+      TASKSENTINEL_REPORTS_DIR: /reports
+      TASKSENTINEL_EXECUTION_MODE: local
+    volumes:
+      - ./examples:/tasks:ro
+      - ./reports:/reports
+      - tasksentinel_data:/data
+    command: ["evaluate", "/tasks/python-async-job-queue", "--output-dir", "/reports"]
+
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-tasksentinel}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tasksentinel}
+      POSTGRES_DB: ${POSTGRES_DB:-tasksentinel}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+volumes:
+  tasksentinel_data:
+  pg_data:

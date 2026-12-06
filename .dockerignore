@@ -1,0 +1,13 @@
+.git
+.venv
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.tasksentinel
+reports
+__pycache__
+*.pyc
+*.db
+*.sqlite
+*.sqlite3
+.env

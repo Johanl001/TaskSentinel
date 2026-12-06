@@ -1,0 +1,20 @@
+id: weak-tests-calculator
+version: "1.0.0"
+title: Tiered Discount Calculator (Weak Test Suite Example)
+description: >
+  Demonstrates how TaskSentinel catches tasks whose reference implementation passes
+  public tests, yet hardcoded or superficial implementations also pass because the
+  test suite lacks coverage and edge-case assertions.
+language: python
+difficulty_declared: easy
+tags:
+  - example
+  - weak-tests
+author: TaskSentinel Examples
+execution:
+  test_command:
+    - pytest
+    - -q
+  timeout_seconds: 15
+  network_disabled: true
+  reproducibility_runs: 2

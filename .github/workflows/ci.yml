@@ -1,0 +1,74 @@
+name: TaskSentinel CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality-and-tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.11", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: ${{ matrix.python-version }}
+
+      - name: Sync dependencies
+        run: uv sync --frozen
+
+      - name: Ruff lint & format check
+        run: |
+          uv run ruff check src tests
+          uv run ruff format --check src tests
+
+      - name: Static type checking (mypy)
+        run: uv run mypy src
+
+      - name: Run unit & integration tests with coverage
+        run: uv run pytest --cov=tasksentinel --cov-report=term-missing
+
+      - name: Run CLI end-to-end smoke evaluation
+        run: uv run tasksentinel evaluate examples/python-async-job-queue --no-save-db --strict-exit
+
+  security-and-docker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Sync dependencies
+        run: uv sync --frozen
+
+      - name: Dependency vulnerability check (pip-audit)
+        run: uv run pip-audit --desc
+
+      - name: Validate Docker image build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: tasksentinel-runner:ci
+          load: true
+
+      - name: Smoke test containerized CLI
+        run: docker run --rm tasksentinel-runner:ci evaluate --help

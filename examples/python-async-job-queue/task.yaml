@@ -1,0 +1,32 @@
+id: python-async-job-queue
+version: "1.0.0"
+title: Bounded Async Priority Job Queue with Retries and Dead-Letter Tracking
+description: >
+  Implement an in-memory asyncio job queue supporting priority scheduling,
+  bounded worker concurrency, deterministic retry limits, cancellation, and
+  dead-letter inspection.
+language: python
+difficulty_declared: medium
+tags:
+  - asyncio
+  - concurrency
+  - queues
+  - error-handling
+author: TaskSentinel Examples
+execution:
+  test_command:
+    - pytest
+    - -q
+  timeout_seconds: 20
+  memory_limit_mb: 512
+  cpu_limit: 1.0
+  network_disabled: true
+  python_version: "3.11"
+  reproducibility_runs: 3
+thresholds:
+  min_mutation_score: 0.70
+  min_coverage_percent: 85.0
+  min_adversarial_detection_rate: 1.0
+  require_starter_fail: true
+  require_reference_pass: true
+  require_reproducible: true

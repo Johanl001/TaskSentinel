@@ -1,0 +1,24 @@
+id: flaky-rate-limiter
+version: "1.0.0"
+title: Token Bucket Window Check (Nondeterministic Test Example)
+description: >
+  Demonstrates how TaskSentinel detects intermittent flakiness across repeated
+  clean executions when tests or code depend on wall-clock jitter or randomness.
+language: python
+difficulty_declared: medium
+tags:
+  - example
+  - flakiness
+  - reproducibility
+author: TaskSentinel Examples
+execution:
+  test_command:
+    - pytest
+    - -q
+  timeout_seconds: 15
+  network_disabled: true
+  reproducibility_runs: 6
+thresholds:
+  min_mutation_score: 0.50
+  min_coverage_percent: 70.0
+  require_reproducible: true
