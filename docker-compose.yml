@@ -7,7 +7,7 @@ services:
     environment:
       TASKSENTINEL_DATABASE_URL: ${TASKSENTINEL_DATABASE_URL:-sqlite:////data/tasksentinel.db}
       TASKSENTINEL_REPORTS_DIR: /reports
-      TASKSENTINEL_EXECUTION_MODE: local
+      TASKSENTINEL_EXECUTION_MODE: docker
     volumes:
       - ./examples:/tasks:ro
       - ./reports:/reports

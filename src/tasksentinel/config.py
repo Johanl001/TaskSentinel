@@ -25,8 +25,8 @@ class Settings(BaseSettings):
         description="SQLAlchemy database URL (SQLite default; PostgreSQL supported).",
     )
     execution_mode: Literal["local", "docker"] = Field(
-        default="local",
-        description="Execution backend for running task tests.",
+        default="docker",
+        description="Execution backend for running task tests. Defaults to Docker for sandboxed isolation of untrusted code.",
     )
     docker_image: str = Field(
         default="tasksentinel-runner:latest",

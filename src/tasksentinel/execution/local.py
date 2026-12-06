@@ -37,7 +37,7 @@ class LocalSubprocessExecutor:
         env = build_clean_env(workspace_dir, config, extra_env)
         fingerprint = collect_environment_fingerprint("local")
 
-        logger.debug("Running local command %s in %s", cmd, workspace_dir)
+        logger.debug("Running local command %s in %s", redact_command(cmd), workspace_dir)
         start = time.perf_counter()
         timed_out = False
         try:
