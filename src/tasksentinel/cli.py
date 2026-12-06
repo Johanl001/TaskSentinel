@@ -58,7 +58,14 @@ console = Console()
 
 def _build_executor(mode: Literal["local", "docker"], docker_image: str) -> TaskExecutor:
     if mode == "docker":
-        return DockerContainerExecutor(image=docker_image)
+        executor = DockerContainerExecutor(image=docker_image)
+        available, detail = executor.is_available()
+        if not available:
+            console.print(
+                f"[yellow]Docker unavailable ({detail}); falling back to local execution.[/]"
+            )
+            return LocalSubprocessExecutor()
+        return executor
     return LocalSubprocessExecutor()
 
 
