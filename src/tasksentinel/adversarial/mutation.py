@@ -268,11 +268,13 @@ class MutationRunner:
                 )
             )
 
-        decisive_total = killed + survived + timeouts
-        score = round((killed + timeouts) / decisive_total, 4) if decisive_total > 0 else None
+        # Timeouts indicate the mutant did not produce a clean test failure;
+        # they are infrastructure/performance signals, not confirmed kills.
+        decisive_total = killed + survived
+        score = round(killed / decisive_total, 4) if decisive_total > 0 else None
         notes = [
             f"Evaluated {len(outcomes)} AST mutants across {len(py_files)} file(s): "
-            f"{killed} killed, {timeouts} timeout (counted as detected), "
+            f"{killed} killed, {timeouts} timeout (not counted as killed), "
             f"{survived} survived, {errors} errors."
         ]
 

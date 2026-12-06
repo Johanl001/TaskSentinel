@@ -15,7 +15,7 @@ from tasksentinel.execution.base import (
 )
 from tasksentinel.logging import get_logger
 from tasksentinel.models import ExecutionConfig, ExecutionResult
-from tasksentinel.security import redact_secrets, validate_test_command
+from tasksentinel.security import redact_command, redact_secrets, validate_test_command
 
 logger = get_logger("execution.docker")
 
@@ -87,6 +87,10 @@ class DockerContainerExecutor:
             "/tmp:rw,noexec,nosuid,size=64m",
             "--security-opt",
             "no-new-privileges",
+            "--cap-drop",
+            "ALL",
+            "--user",
+            "65534:65534",
             "-v",
             f"{workspace_dir.resolve()}:/workspace:ro",
             "-w",
@@ -171,7 +175,7 @@ class DockerContainerExecutor:
         passed = (exit_code == 0) and not timed_out
 
         return ExecutionResult(
-            command=cmd,
+            command=redact_command(cmd),
             exit_code=exit_code,
             passed=passed,
             timed_out=timed_out,

@@ -299,6 +299,19 @@ class TaskEvaluationPipeline:
             )
             recommendations.append("Inspect survived mutants and add targeted unit tests.")
 
+        if (
+            thresholds.min_adversarial_detection_rate is not None
+            and adversarial.detection_rate is not None
+            and adversarial.detection_rate < thresholds.min_adversarial_detection_rate
+        ):
+            revision_reasons.append(
+                f"Adversarial detection rate {adversarial.detection_rate:.1%} is below threshold "
+                f"{thresholds.min_adversarial_detection_rate:.1%}."
+            )
+            recommendations.append(
+                "Add tests that detect superficial and hardcoded implementations."
+            )
+
         cov = reference_check.coverage
         if (
             cov is not None

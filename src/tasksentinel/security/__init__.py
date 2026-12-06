@@ -8,7 +8,7 @@ from tasksentinel.security.paths import (
     safe_resolve_within,
     scan_tree_security,
 )
-from tasksentinel.security.redaction import redact_secrets
+from tasksentinel.security.redaction import redact_command, redact_secrets
 from tasksentinel.security.sandbox_policy import (
     SandboxPolicyError,
     validate_execution_backend,
@@ -21,6 +21,7 @@ __all__ = [
     "MAX_TASK_TOTAL_BYTES",
     "PathSecurityError",
     "SandboxPolicyError",
+    "redact_command",
     "redact_secrets",
     "safe_resolve_within",
     "scan_tree_security",

@@ -33,3 +33,8 @@ def redact_secrets(text: str, extra_secrets: Iterable[str] | None = None) -> str
     for pattern, replacement in _SECRET_PATTERNS:
         sanitized = pattern.sub(replacement, sanitized)
     return sanitized
+
+
+def redact_command(args: list[str], extra_secrets: Iterable[str] | None = None) -> list[str]:
+    """Redact secrets from each command argument before it is stored in reports."""
+    return [redact_secrets(arg, extra_secrets) for arg in args]

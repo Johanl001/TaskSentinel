@@ -20,7 +20,7 @@ logger = get_logger("adversarial")
 
 # Pytest exit codes: 0=all passed, 1=tests failed, 2=interrupted,
 # 3=internal error, 4=CLI usage error, 5=no tests collected
-_PYTEST_INFRA_EXIT_CODES = {3, 4}
+_PYTEST_INFRA_EXIT_CODES = {3, 4, 5}
 
 
 class AdversarialEvaluationEngine:

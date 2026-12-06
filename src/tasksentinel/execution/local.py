@@ -14,7 +14,7 @@ from tasksentinel.execution.base import (
 )
 from tasksentinel.logging import get_logger
 from tasksentinel.models import ExecutionConfig, ExecutionResult
-from tasksentinel.security import redact_secrets
+from tasksentinel.security import redact_command, redact_secrets
 
 logger = get_logger("execution.local")
 
@@ -72,7 +72,7 @@ class LocalSubprocessExecutor:
         passed = (exit_code == 0) and not timed_out
 
         return ExecutionResult(
-            command=cmd,
+            command=redact_command(cmd),
             exit_code=exit_code,
             passed=passed,
             timed_out=timed_out,
